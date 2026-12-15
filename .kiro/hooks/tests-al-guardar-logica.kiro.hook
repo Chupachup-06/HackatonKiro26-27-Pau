@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Actualizar tests al cambiar la lógica",
+  "description": "Al guardar un fichero de dominio, servicios o utilidades, revisa que tests/tests.js cubra el cambio.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/js/domain/*.js", "src/js/services/*.js", "src/js/utils/*.js"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Se ha modificado lógica de negocio. Revisa tests/tests.js: añade o ajusta los tests necesarios para cubrir el cambio (casos normales y límite), manteniendo el estilo existente. Recuerda que los importes van en céntimos y que todos los datos de prueba deben ser ficticios."
+  }
+}

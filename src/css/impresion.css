@@ -1,0 +1,21 @@
+/* Hoja de impresión: solo el certificado, sin navegación ni botones */
+.barra-modo, .cabecera, .pie, .saltar, .no-imprimir, #mensajes { display: none !important; }
+body { color: #000; background: #fff; font-size: 12pt; display: block; }
+main { padding: 0; max-width: none; animation: none; }
+main > div { animation: none; }
+.tarjeta { box-shadow: none; border: 0; padding: 0; margin: 0; background: none; }
+.certificado { box-shadow: none; border: 1px solid #000; border-top: 6px solid #000; page-break-inside: avoid; padding: 1.5rem; }
+.tabla thead { position: static; width: auto; height: auto; clip: auto; }
+.tabla { display: table; }
+.tabla tbody { display: table-row-group; }
+.tabla tr { display: table-row; border: 0; }
+.tabla td { display: table-cell; text-align: left; }
+.tabla td::before { content: none; }
+a { color: #000; }
+.tabla tfoot { display: table-footer-group; }
+.tabla tfoot tr { display: table-row; }
+.tabla tfoot th, .tabla tfoot td { display: table-cell; }
+.tabla tfoot td::before { content: none; }
+.barra-accesibilidad { display: none !important; }
+.hero-logo, .grafico { display: none; }
+main form::before { display: none; }

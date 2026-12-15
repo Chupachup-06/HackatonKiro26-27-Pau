@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Sincronizar documentación con la especificación",
+  "description": "Al editar requisitos, diseño o tareas, actualiza el README y la trazabilidad.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [".kiro/specs/**/*.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Se ha editado la especificación. Actualiza docs/README.md (funcionalidades, listas de comprobación) y comprueba que cada requisito de requirements.md tiene una tarea en tasks.md y código o tests que lo cubran."
+  }
+}

@@ -6,6 +6,10 @@
   <img src="images/apser-logo.png" alt="Logotipo de Apser" height="60">
 </p>
 
+> **Entrega del equipo:** instrucciones de arranque, listas de comprobación de accesibilidad y responsive, tests y estructura en [docs/README.md](docs/README.md). Guion del pitch en [docs/pitch.md](docs/pitch.md). Especificaciones de Kiro en [.kiro/](.kiro/).
+>
+> Arranque rápido: doble clic en `iniciar.bat` (o `python backend/servidor.py`) y abrir http://localhost:8000.
+
 # Hackathon Kiro AWS × Campus Digital FP
 
 *Briefing interno*

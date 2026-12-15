@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Revisar accesibilidad al cambiar la interfaz",
+  "description": "Al guardar vistas, componentes o CSS, comprueba los criterios mínimos WCAG 2.1 AA y responsive del steering.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/js/ui/*.js", "src/css/*.css", "src/index.html"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Se ha modificado la interfaz. Aplica la skill revisar-accesibilidad y el steering accesibilidad-responsive: etiquetas en formularios, foco visible, contraste 4,5:1, encabezados, texto alternativo, uso con teclado, 320 px sin scroll horizontal y objetivos táctiles de 44 px. Corrige lo que no se cumpla."
+  }
+}

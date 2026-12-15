@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.pyc
+# Base de datos local (se crea al arrancar el servidor)
+data/*.db
+data/*.db-*
+.vscode/
+.DS_Store
+Thumbs.db
