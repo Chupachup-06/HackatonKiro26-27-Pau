@@ -233,6 +233,9 @@ html.alto-contraste main form::before { display: none; }
 .certificado h1, .certificado .certificado-titulo { text-align: center; font-size: 1.6rem; margin-bottom: 1.25rem; }
 .certificado h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1.5rem 0 .5rem; }
 .certificado a { color: #3730a3; }
+.certificado-logos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 2rem; margin: 0 0 1.25rem; padding: 0 0 1rem; border-bottom: 1px solid var(--linea); }
+.certificado-logos img { display: block; height: 3.25rem; width: auto; max-width: 100%; object-fit: contain; }
+.logos-donar { margin: 0 0 1rem; }
 .parte dl { margin: 0; }
 .dato { display: flex; flex-wrap: wrap; gap: .1rem .75rem; padding: .3rem 0; border-bottom: 1px dashed var(--linea); }
 .dato dt { font-weight: 700; min-width: 12rem; }

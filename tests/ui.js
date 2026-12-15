@@ -212,6 +212,13 @@
     afirmar(/irrevocable/.test(g.textContent), 'sin texto legal');
     afirmar(/estimación orientativa/i.test(g.textContent), 'sin estimación');
   });
+  test('Logotipos: los organizadores salen en el certificado y en la página de donar, con texto alternativo', function () {
+    var id = App.services.donaciones.listar().slice(-1)[0].id;
+    var logos = montarVista(P.gracias, [id]).querySelectorAll('.certificado-logos img');
+    afirmar(logos.length === 3, 'logos de organizadores en el certificado: ' + logos.length);
+    afirmar([].map.call(logos, function (i) { return i.getAttribute('alt'); }).join(',') === 'Campus Digital FP,AWS,Apser', 'alt de los logos');
+    afirmar(montarVista(P.donar).querySelectorAll('.logos-donar img').length === 3, 'logos de organizadores en donar');
+  });
   test('Panel: cifras, gráfico accesible y tabla equivalente', function () {
     App.services.datos.cargarDemo();
     var v = montarVista(App.ui.vistasPanel.panel);

@@ -295,6 +295,9 @@
     igual(dif(lleno, vacio), [{ op: 'borrar_todo' }]);
     igual(dif({ entidad: e, donantes: [d1], donaciones: [] }, { entidad: e, donantes: [], donaciones: [] }), [{ op: 'borrar_donante', id: 'a' }]);
   });
+  test('Datos demo: el logo de la entidad es el de Campus Digital FP (no el logo ficticio AES)', function () {
+    igual(App.datosDemo.entidad.logo.indexOf('data:image/png;base64,') === 0 && App.datosDemo.entidad.logo.length > 10000, true);
+  });
   test('Datos demo: periodicidad válida', function () {
     App.datosDemo.donaciones.forEach(function (d) {
       igual(App.config.PERIODICIDADES.some(function (p) { return p.valor === d.periodicidad; }), true);
@@ -319,6 +322,19 @@
     igual(/irrevocable/.test(s) && /mecenazgo/.test(s) && /Ana P\xe9rez Ficticia/.test(s), true);
     igual(/finalidad espec\xedfica/.test(s), true);
     igual(/\/Length (\d+)/.test(s), true);
+  });
+  test('PDF: con logotipo incrusta la imagen JPEG y mantiene el xref válido; sin logotipo no hay imagen', function () {
+    var estado = JSON.parse(JSON.stringify(App.datosDemo));
+    var m = cert.construir(estado.donaciones.slice(0, 1), estado.donantes[0], estado.entidad, '2026-12-15').modelo;
+    var logo = { jpeg: '\xff\xd8\xff\xe0FAKEJPEG\xff\xd9', ancho: 200, alto: 100 };
+    var s = textoPdf(App.services.certificadoPdf.generar(m, logo));
+    igual(/\/Subtype \/Image/.test(s) && /\/Filter \/DCTDecode/.test(s) && /\/Im1 \d+ 0 R/.test(s) && /\/Im1 Do/.test(s), true);
+    var inicio = Number(/startxref\n(\d+)\n/.exec(s)[1]);
+    var entradas = s.substr(inicio).split('\n').filter(function (l) { return /^\d{10} 00000 n $/.test(l); });
+    entradas.forEach(function (l, i) {
+      igual(s.substr(Number(l.slice(0, 10)), String(i + 1).length + 6), (i + 1) + ' 0 obj');
+    });
+    igual(/\/Subtype \/Image/.test(textoPdf(App.services.certificadoPdf.generar(m))), false);
   });
   test('PDF: muchas donaciones generan varias páginas', function () {
     var muchas = [];

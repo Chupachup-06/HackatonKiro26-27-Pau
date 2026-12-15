@@ -67,7 +67,7 @@
           c.alerta('aviso', 'Esta entidad no está acogida al régimen fiscal de la Ley 49/2002, por lo que no puede emitir certificados de donación.');
         return;
       }
-      cont.innerHTML = '<h1 tabindex="-1">Donar a ' + esc(e.denominacion) + '</h1>' +
+      cont.innerHTML = App.ui.logosOrganizadoresHtml('logos logos-donar') + '<h1 tabindex="-1">Donar a ' + esc(e.denominacion) + '</h1>' +
         '<p>Rellena tus datos y el importe. Al terminar podrás descargar tu certificado para el IRPF.</p>' +
         c.alerta('aviso', 'Prototipo de demostración: el pago es simulado y no se realiza ningún cargo.') +
         '<div id="mensajes"></div><div id="zona-form" class="tarjeta"></div>';

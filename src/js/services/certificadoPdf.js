@@ -5,7 +5,8 @@
   var dinero = App.utils.dinero;
 
   // Convierte el modelo de certificado (domain/certificado) en un PDF descargable.
-  function certificadoPdf(m) {
+  // `logo` es opcional: { jpeg, ancho, alto } (ver App.utils.dom.logosParaPdf): franja con los logos de los organizadores, arriba a la izquierda.
+  function certificadoPdf(m, logo) {
     var anual = Boolean(m.ejercicio);
     var titulo = anual
       ? m.textos.tituloAnual + ' - Ejercicio ' + m.ejercicio
@@ -17,7 +18,13 @@
     var filas = m.donaciones.map(function (d) {
       return [fechas.formatear(d.fecha), App.config.etiquetaPago(d.formaPago), dinero.formatear(d.importeCentimos)];
     });
-    var elementos = [
+    var elementos = [];
+    if (logo && logo.jpeg && logo.ancho > 0 && logo.alto > 0) {
+      var alto = 40, ancho = alto * logo.ancho / logo.alto;
+      if (ancho > 300) { ancho = 300; alto = ancho * logo.alto / logo.ancho; }
+      elementos.push({ t: 'imagen', jpeg: logo.jpeg, pxAncho: logo.ancho, pxAlto: logo.alto, ancho: ancho, alto: alto });
+    }
+    elementos = elementos.concat([
       { t: 'titulo', texto: titulo },
       { t: 'linea' },
       { t: 'p', texto: intro },
@@ -40,7 +47,7 @@
       { t: 'p', texto: m.textos.efectos },
       { t: 'espacio', h: 10 },
       { t: 'p', texto: 'Emitido el ' + fechas.formatear(m.fechaEmision) + '.' }
-    ];
+    ]);
     return App.utils.pdf.crear({ titulo: titulo, elementos: elementos, pie: m.entidad.denominacion });
   }
 

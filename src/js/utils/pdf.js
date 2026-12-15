@@ -72,8 +72,16 @@
       });
     }
 
+    var imagen = null; // una sola imagen JPEG (el logotipo de la entidad), solo en la primera página
     opciones.elementos.forEach(function (e) {
-      if (e.t === 'titulo') { parrafo(e.texto, 18, true, MARGEN, anchoUtil); y -= 6; }
+      if (e.t === 'imagen') {
+        imagen = e;
+        asegurar(e.alto);
+        y -= e.alto;
+        ops.push('q ' + e.ancho.toFixed(2) + ' 0 0 ' + e.alto.toFixed(2) + ' ' + MARGEN + ' ' + y.toFixed(2) + ' cm /Im1 Do Q');
+        y -= 8;
+      }
+      else if (e.t === 'titulo') { parrafo(e.texto, 18, true, MARGEN, anchoUtil); y -= 6; }
       else if (e.t === 'sub') { y -= 10; parrafo(e.texto.toUpperCase(), 10, true, MARGEN, anchoUtil, true); }
       else if (e.t === 'p') { y -= 4; parrafo(e.texto, 11, !!e.negrita, MARGEN, anchoUtil); }
       else if (e.t === 'espacio') { y -= e.h || 8; }
@@ -118,9 +126,15 @@
       var flujo = p.join('\n');
       var idPagina = base + i * 2, idContenido = idPagina + 1;
       kids.push(idPagina + ' 0 R');
-      objetos[idPagina] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + ANCHO + ' ' + ALTO + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + idContenido + ' 0 R >>';
+      objetos[idPagina] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + ANCHO + ' ' + ALTO + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>' +
+        (imagen ? ' /XObject << /Im1 ' + (base + paginas.length * 2) + ' 0 R >>' : '') + ' >> /Contents ' + idContenido + ' 0 R >>';
       objetos[idContenido] = '<< /Length ' + flujo.length + ' >>\nstream\n' + flujo + '\nendstream';
     });
+    if (imagen) {
+      objetos[base + paginas.length * 2] = '<< /Type /XObject /Subtype /Image /Width ' + imagen.pxAncho + ' /Height ' + imagen.pxAlto +
+        ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + imagen.jpeg.length + ' >>\nstream\n' +
+        imagen.jpeg + '\nendstream';
+    }
     objetos[2] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + paginas.length + ' >>';
     objetos[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
     objetos[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
