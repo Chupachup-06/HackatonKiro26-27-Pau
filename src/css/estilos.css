@@ -161,15 +161,20 @@ main h1::after { content: ""; display: block; width: 3.5rem; height: 5px; margin
 .ayuda { margin: 0 0 .3rem; font-size: .875rem; color: var(--muted); }
 .error { margin: .35rem 0 0; color: var(--error); font-weight: 600; font-size: .925rem; }
 
-/* Marca de agua: logotipo de la entidad (--logo-ong, definida en ui/layout.js) tenue detrás de todo formulario.
-   Va por detrás del contenido y con poca opacidad para no restar contraste al texto. */
+/* Marca de agua: logotipo de la entidad (--logo-ong, definida en ui/layout.js) detrás de todo formulario.
+   Va por detrás del contenido, semitransparente y a la derecha, donde normalmente no hay texto. En pantallas
+   estrechas puede quedar bajo el texto: ahí se aclara más para no restar contraste. */
 main form { position: relative; isolation: isolate; }
 main form::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .3;
   background: var(--logo-ong, none) no-repeat right 1rem center / min(16rem, 50%) auto;
 }
 /* En oscuro se invierte la luminosidad (conservando el tono): el fondo blanco del logo pasa a negro y casi no se nota. */
-html.tema-oscuro main form::before { opacity: .16; filter: invert(1) hue-rotate(180deg); }
+html.tema-oscuro main form::before { opacity: .26; filter: invert(1) hue-rotate(180deg); }
+@media (max-width: 40rem) {
+  main form::before { opacity: .14; }
+  html.tema-oscuro main form::before { opacity: .16; }
+}
 html.alto-contraste main form::before { display: none; }
 
 .aviso-rgpd {
