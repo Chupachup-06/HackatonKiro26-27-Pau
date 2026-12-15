@@ -10,3 +10,6 @@ data/*.db-*
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Guia de trabajo personal (no se entrega)
+hackaton.md
