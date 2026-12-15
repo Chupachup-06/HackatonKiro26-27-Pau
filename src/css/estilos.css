@@ -161,19 +161,24 @@ main h1::after { content: ""; display: block; width: 3.5rem; height: 5px; margin
 .ayuda { margin: 0 0 .3rem; font-size: .875rem; color: var(--muted); }
 .error { margin: .35rem 0 0; color: var(--error); font-weight: 600; font-size: .925rem; }
 
-/* Marca de agua: logotipo de la entidad (--logo-ong, definida en ui/layout.js) detrás de todo formulario.
-   Va por detrás del contenido, semitransparente y a la derecha, donde normalmente no hay texto. En pantallas
-   estrechas puede quedar bajo el texto: ahí se aclara más para no restar contraste. */
+/* Marca de agua: logotipo de la entidad (--logo-ong, definida en ui/layout.js) a la derecha de todo formulario.
+   Los campos miden como máximo 36rem: en pantallas anchas el logo queda libre a su derecha y se ve al 100 %.
+   En pantallas estrechas puede quedar bajo el texto: ahí es semitransparente para no restar contraste. */
 main form { position: relative; isolation: isolate; }
 main form::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .3;
-  background: var(--logo-ong, none) no-repeat right 1rem center / min(16rem, 50%) auto;
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: .75rem; bottom: .75rem; right: 1rem; width: min(16rem, 50%);
+  background: var(--logo-ong, none) no-repeat center / contain;
+  opacity: .2;
 }
-/* En oscuro se invierte la luminosidad (conservando el tono): el fondo blanco del logo pasa a negro y casi no se nota. */
-html.tema-oscuro main form::before { opacity: .26; filter: invert(1) hue-rotate(180deg); }
-@media (max-width: 40rem) {
-  main form::before { opacity: .14; }
-  html.tema-oscuro main form::before { opacity: .16; }
+/* En oscuro (estrecha) se invierte la luminosidad conservando el tono: el fondo blanco del logo pasa a negro. */
+html.tema-oscuro main form::before { filter: invert(1) hue-rotate(180deg); }
+@media (min-width: 58rem) {
+  main form::before { opacity: 1; }
+  /* En oscuro y sin texto encima, el logo se muestra tal cual, sobre una placa blanca para que se lea. */
+  html.tema-oscuro main form::before {
+    filter: none; background-color: #fff; background-origin: content-box; border-radius: 20px; padding: .6rem; box-sizing: border-box;
+  }
 }
 html.alto-contraste main form::before { display: none; }
 
